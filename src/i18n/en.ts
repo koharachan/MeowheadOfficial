@@ -73,12 +73,12 @@ export const en: Dict = {
   },
 
   meta: {
-    title: 'MAOMAOTOU NETWORK TECHNOLOGY · See sol, see life',
+    title: 'MAOMAOTOU NETWORK TECHNOLOGY · See the sun, see tomorrow',
     description:
       'MAOMAOTOU NETWORK TECHNOLOGY builds satellite communication terminals, software and system integration, applied AI and information security — delivered by one company, not three vendors.',
     keywords:
       'MAOMAOTOU, satellite communication terminal, software development, system integration, artificial intelligence, information security, Shaoguan Guangdong',
-    ogAlt: 'MAOMAOTOU NETWORK TECHNOLOGY — see sol, see life',
+    ogAlt: 'MAOMAOTOU NETWORK TECHNOLOGY — see the sun, see tomorrow',
   },
 
   brand: {
@@ -138,9 +138,9 @@ export const en: Dict = {
   splash: { boot: 'The doors are opening. Almost through.' },
   hero: {
     kicker: 'MAOMAOTOU NETWORK TECHNOLOGY · GUANGDONG',
-    lines: ['See sol.', 'See life.'],
+    lines: ['See the sun.', 'See tomorrow.'],
     lede:
-      'The great way is simple — all in one',
+      'Keep it simple — all in one.',
     primary: { label: 'What we do', href: '#capability' },
     secondary: { label: 'Talk to us', href: '#contact' },
     tagline: '',
@@ -234,7 +234,7 @@ export const en: Dict = {
   mascot: {
     no: '05',
     label: 'MASCOT / HIROMI',
-    title: 'She is the one part of this system that breathes',
+    title: 'She is the one part of this system that breathes.',
     body: [
       'HIROMI is our mascot. She only shows up where you actually look: page loads, a submitted form, a 404, and the head that leans in at the end of the page.',
       'She follows your cursor and changes expression when you poke her. If she is in the way, close her with the small cross.',
@@ -301,11 +301,11 @@ export const en: Dict = {
     no: '08',
     label: 'TEAM',
     title: 'Who to call, and for what.',
-    lede: 'The company is small. Signing, delivery, the technical call — one person each.',
+    lede: 'The company is small. Signing, delivery and the technical call each have a named owner.',
     members: [
       {
         no: '01',
-        role: 'Legal entity',
+        role: 'Legal representative',
         origin: 'From Taihu',
         name: 'Xiao Yan',
         email: '',
@@ -453,8 +453,8 @@ export const en: Dict = {
   },
   forbidden: {
     label: '403 / FORBIDDEN',
-    titleCn: 'This door only opens in some regions.',
-    titleJp: 'Honest money too boring for you?',
+    titleCn: 'This page is not public.',
+    titleJp: 'This page is not public.',
     titleGlobal: 'This page needs a pass.',
     bodyCn: 'This is an admin path. We do not expose it publicly.',
     bodyJp: 'This is an admin path. It is not open to the public.',

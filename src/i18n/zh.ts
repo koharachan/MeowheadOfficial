@@ -105,7 +105,7 @@ export const zh: Dict = {
   },
 
   langs: [
-    { code: 'zh', label: '中', name: '中文（普通話）' },
+    { code: 'zh', label: '中', name: '中文（普通话）' },
     { code: 'yue', label: '粵', name: '粵語（廣東話）' },
     { code: 'en', label: 'EN', name: 'English' },
     { code: 'ja', label: '日', name: '日本語' },
@@ -225,7 +225,7 @@ export const zh: Dict = {
   mascot: {
     no: '05',
     label: '吉祥物 / HIROMI',
-    title: '她是这套系统里会喘气的',
+    title: '她是这套系统里会呼吸的那一位。',
     body: [
       '寻美（OGATA HIROMI）是猫猫头的吉祥物。她只出现在你真会看到的地方：加载、提交成功、404，以及滚到页尾时从右边探出来的那个头。',
       '她会跟着鼠标看你，点一下换表情。挡路了就点右下角的叉。',
@@ -292,11 +292,11 @@ export const zh: Dict = {
     no: '08',
     label: '团队 / TEAM',
     title: '该找谁，写在这儿。',
-    lede: '公司不大。签字、交付、技术判断，各归一个人。',
+    lede: '公司不大。签字、交付、技术判断，各有专人负责。',
     members: [
       {
         no: '01',
-        role: '法人',
+        role: '法定代表人',
         name: '小岩',
         email: '',
         origin: '太湖人',
@@ -443,8 +443,8 @@ export const zh: Dict = {
   },
   forbidden: {
     label: '403 / FORBIDDEN',
-    titleCn: '这个门只对一部分地区开。',
-    titleJp: '老实赚钱，很枯燥吧？',
+    titleCn: '这一页不对外开放。',
+    titleJp: '这一页不对外开放。',
     titleGlobal: '这一页需要通行证。',
     bodyCn: '这是一个管理后台路径，我们没有把它放在公开访问的范围内。',
     bodyJp: '这是一个管理后台路径，没有对外开放。',
@@ -477,7 +477,7 @@ export const zh: Dict = {
     meta: {
       title: '寻美 OGATA HIROMI · 猫猫头网络科技的吉祥物',
       description:
-        '寻美（OGATA HIROMI）是猫猫头网络科技（广东）有限公司的吉祥物：一棵猫娘的设定档案、六种表情、出场规则与设计说明。',
+        '寻美（OGATA HIROMI）是猫猫头网络科技（广东）有限公司的吉祥物：一只猫娘的设定档案、六种表情、出场规则与设计说明。',
     },
     hero: {
       kicker: 'CHARACTER FILE / 01',

@@ -1,7 +1,7 @@
 # 猫猫头网络科技（广东）有限公司 · 官网
 
 > 看见太阳，看见明天。
-> 单页长滚动 · 中英双语两套真实路由 · 首屏实时 WebGL · 吉祥物「绪方 寻美 / tible」
+> 单页长滚动 · 中文 / 粤语 / English / 日本語 四套真实路由 · 首屏实时 WebGL · 吉祥物「绪方 寻美 / tible」
 
 ---
 
@@ -20,6 +20,7 @@
 | `/downloads/` `/en/downloads/` | 资源下载：标志包 / 立绘包 / 3D 模型 / 提案板 / 图标 |
 | `/ie/` `/en/ie/` | **千禧年兼容主题**（表格布局、斜面边框、marquee、计数器、88×31 按钮，IE5.5+ 可读） |
 | `/yue/...` | **粤语版**：`/yue/`、`/yue/mascot/`、`/yue/blog/`、`/yue/blog/<slug>/`、`/yue/downloads/`，与中文一一对应 |
+| `/ja/...` | **日语版**：`/ja/`、`/ja/mascot/`、`/ja/blog/`、`/ja/blog/<slug>/`、`/ja/downloads/`，与中文一一对应 |
 | `/403/` `/418/` | 403 地区差异页（两套诗）、418 茶壶页 |
 | `/404` | 404 诗：按 token 着色的非匀速打字机 |
 
@@ -35,7 +36,7 @@
 
 页面左侧有一条固定竖轴（`src/components/nav/NarrativeRail.tsx`）：
 
-- 9 个章节刻度（01 开场 → 09 联系），当前章节的刻度变成橙色并显示编号，hover 出章节名，点击可直接跳过去；
+- 10 个章节刻度（01 开场 → 10 联系），当前章节的刻度变成橙色并显示编号，hover 出章节名，点击可直接跳过去；
 - 轴内一条橙色进度线随滚动填充；
 - **tible 站在轴上**，随滚动往下走，并跟着章节换表情（开场开心、地图段犯困、其余交替）——它就是"带你读完"的那个角色；
 - 移动端收成贴左的一条 12px 细轴（只有刻度 + tible），不占正文宽度。
@@ -59,7 +60,7 @@
 
 ## 手感规范（十条）
 
-一次性落实的界面手感规则，全部在 `src/styles/tokens.css` + ` 与 `src/styles/global.css` 里，改一处全站生效。
+一次性落实的界面手感规则，全部在 `src/styles/tokens.css` 与 `src/styles/global.css` 里，改一处全站生效。
 
 | # | 规则 | 实现 |
 | --- | --- | --- |
@@ -92,15 +93,15 @@
 src/
   layouts/Base.astro            全局 head、SEO/OG/hreflang、JSON-LD、字体
   components/
-    Nav.astro  Footer.astro  Loader.astro      导航 / 页脚 / 00 加载态（包豪斯）
+    Nav.astro  Footer.astro  Loader.astro      导航（含手机全屏菜单）/ 页脚 / 00 加载态
     sections/                   01 Hero 02 Claim 03 Capability 04 Method
                                 05 Mascot 06 Why 07 Process 08 Team 09 Location 10 Contact
     mascot/                     寻美：舞台、互动台、角落探头、人物页
     map/GlobeToMap.tsx          三维地球（Cesium + 天地图 WMTS，懒加载）
     three/HeroMark.tsx          首屏实时 WebGL 标志
-    forms/ContactForm.tsx       联系表单（演示用，不出网）
+    forms/ContactForm.tsx       联系表单（不出网，调起邮件客户端）
     ui/                         按钮、区块头
-  i18n/                         types.ts（单一真源）+ zh.ts + en.ts
+  i18n/                         types.ts（单一真源）+ zh.ts / yue.ts / en.ts / ja.ts
   styles/                       tokens.css / global.css / islands.css
   scripts/motion.ts             Lenis + ScrollTrigger + 加载层 + 菜单
 public/
@@ -143,25 +144,26 @@ pnpm preview    # 预览构建产物
 | 股东 / CEO | 66882233.xyz | `blog.rainchan.com`（旧站 blog.meowhead.cn 的可用镜像）里的 `profile__avatar`（640×640）；换域名后头像未重新抓取 |
 | 算法顾问 | luoaowoo.cn | `/images/logo/这是我的头像.jpg`（500×500，本人站点自己标注的头像） |
 
-说明两点：
+说明：
 
 - 小岩笔记站内的头像位用的是主题自带随机图（`assets/images/rand/1..13.jpg`），不是本人照片，
   所以改用该站在页脚公开的「博主 QQ」对应的 QQ 头像，这是站主自己公示的形象。
-- 没有生成任何人脸，也没有把随机图当成某个人的照片。姓名仍留空——只有域名，没有可公开的姓名。
+- 没有生成任何人脸，也没有把随机图当成某个人的照片。
 - CEO 那张源图本身非常软（640×640 只有 18 KB，几乎是一张失焦的树叶特写），
   已做轻度对比 / 饱和 / 锐化归一化，否则在 56px 的牌子尺寸下会像图没加载。
 
-## 三语
+## 多语言（四种）
 
 | 语言 | 前缀 | `<html lang>` | 说明 |
 | --- | --- | --- | --- |
 | 中文 | 无 | `zh-CN` | 简体 |
 | 粵語 | `/yue` | `zh-HK` | 繁体粤语书面语（嘅 / 咗 / 喺 / 唔 / 冇 / 佢 / 哋） |
 | English | `/en` | `en` | |
+| 日本語 | `/ja` | `ja` | |
 
-- 三份词典在 `src/i18n/{zh,yue,en}.ts`，共用一套 `Dict` 接口，缺字段编译期就报错。
-- 语言切换器是三档胶囊（中 / 粵 / EN），当前项反白；导航、移动菜单、页脚各一份。
-- `<head>` 输出三条 `hreflang`（`zh-CN` / `zh-HK` / `en`）+ `x-default`，路径由 `basePath()` / `pathFor()` 从当前 URL 推导，不用每页手写。
+- 四份词典在 `src/i18n/{zh,yue,en,ja}.ts`，共用一套 `Dict` 接口，缺字段编译期就报错。
+- 语言切换器是四档胶囊（中 / 粵 / EN / 日），当前项反白；导航、移动菜单、页脚各一份。
+- `<head>` 输出四条 `hreflang`（`zh-CN` / `zh-HK` / `en` / `ja`）+ `x-default`，路径由 `basePath()` / `pathFor()` 从当前 URL 推导，不用每页手写。
 - 粤语首屏字符已加进 `CRITICAL_CJK`（323 字 / 104 KB 预加载子集），否则繁体字会掉进 589 KB 的全量子集。
 - 404 页三语：按路径前缀 `/en`、`/yue` 切文案与分词诗（`TypedPoem` 新增 `linesYue`）。
 
@@ -202,15 +204,16 @@ MIT 覆盖的是版权；商标（猫猫头、绪方寻美、tible 的名称与�
 
 ## 团队
 
-首页第 08 屏。三个人、三条责任线，身份牌直接给到个人站点：
+首页第 08 屏。四位成员，身份牌直接给到个人站点（有站点的才挂链接）：
 
 | 编号 | 角色 | 链接 |
 | --- | --- | --- |
 | 01 | 法定代表人 | https://xiaoyanboke.cn |
 | 02 | 股东 / CEO | https://66882233.xyz |
 | 03 | 算法顾问 | https://luoaowoo.cn |
+| 04 | 顾问（Endwor） | 暂无 |
 
-> 卡片默认只显示「角色 + 域名」。要显示真名，在 `src/i18n/*.ts` 的 `team.members[].name` 填一个字符串即可（组件已有渲染分支）。
+> 名字、籍贯、职责都在 `src/i18n/*.ts` 的 `team.members[]` 里，四种语言要一起改。
 
 ## 地图合规
 
@@ -225,8 +228,8 @@ MIT 覆盖的是版权；商标（猫猫头、绪方寻美、tible 的名称与�
 
 - 站内所有公司事实只来自营业执照：全称、统一社会信用代码 `91440200MAKT9DRH5P`、注册资本 1000 万元、成立日期 2026-11-04、住所。
 - **不虚构**客户、案例、奖项、员工人数、营收、合作方；能力条目全部从经营范围提炼。
-- 页脚备案号为真实号码：ICP `粤ICP备2026188874号-1`、公安 `粤公网安备44020302000376号`；邮箱 `hello@maomaotou.tech` 为占位地址。
-- 表单是演示表单，前端不出网、不存数据。
+- 页脚备案号为真实号码：ICP `粤ICP备2026188874号-1`、公安 `粤公网安备44020302000376号`；对外邮箱为 `xy@6832.me`（联系表单也发往这里）。
+- 联系表单不出网、不存数据：提交时调起访客自己的邮件客户端，收件人 `xy@6832.me`。
 
 ## 品牌与吉祥物
 

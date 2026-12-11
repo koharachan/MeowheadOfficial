@@ -174,7 +174,7 @@
   top: 50%;
   transform: translateY(-50%) translateX(-4px);
   font-family: var(--font-mono);
-  font-size: 0.5rem;
+  font-size: 0.625rem;
   letter-spacing: 0.1em;
   color: var(--ink-38);
   opacity: 0;
@@ -371,7 +371,7 @@
   right: 0;
   bottom: 0.25rem;
   color: var(--ink-38);
-  font-size: 0.5rem;
+  font-size: 0.625rem;
   letter-spacing: 0.2em;
 }
 

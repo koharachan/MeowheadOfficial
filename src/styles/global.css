@@ -358,7 +358,7 @@ form select:focus {
   background: var(--surface-1);
   color: var(--ink-56);
   font-family: var(--font-mono);
-  font-size: 0.5rem;
+  font-size: 0.625rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   cursor: pointer;

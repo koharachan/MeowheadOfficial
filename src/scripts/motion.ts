@@ -350,21 +350,71 @@ function initChrome() {
 
 // --- 移动端菜单 ---
 function initMenu() {
-  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]'); // 汉堡按钮
+  // 汉堡和菜单里的关闭按钮都带 data-menu-toggle，必须全部挂上，只挂第一个的话关闭按钮点了没反应
+  const toggles = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-menu-toggle]'));
+  const burger = toggles.find((b) => !b.closest('[data-menu-panel]')) ?? toggles[0]; // 顶栏汉堡：关菜单后焦点还给它
   const panel = document.querySelector<HTMLElement>('[data-menu-panel]');         // 弹出的菜单面板
-  if (!toggle || !panel) return;                              // 这一页没有菜单：直接回去
+  if (!toggles.length || !panel) return;                      // 这一页没有菜单：直接回去
 
-  const setOpen = (open: boolean) => {
-    panel.classList.toggle('is-open', open);                  // 面板显隐交给 CSS
-    toggle.setAttribute('aria-expanded', String(open));       // 读屏要知道现在是展开还是收起
-    document.documentElement.classList.toggle('menu-open', open); // 根节点上的标记：样式用它锁页面滚动
-    if (lenis) open ? lenis.stop() : lenis.start();           // 菜单开着时冻住平滑滚动，免得在菜单上滚还把背后的页面滚走
+  const root = document.documentElement;
+  let savedY = 0;                                             // 打开前的滚动位置，关掉时还原
+
+  const lockScroll = (lock: boolean) => {
+    // iOS Safari 对 overflow:hidden 的 body 仍然会滚，所以用 position:fixed 锁住，再手动还原滚动位置
+    const body = document.body;
+    if (lock) {
+      savedY = window.scrollY;
+      body.style.position = 'fixed';
+      body.style.top = `-${savedY}px`;
+      body.style.left = '0';
+      body.style.right = '0';
+      body.style.width = '100%';
+      body.style.overflow = 'hidden';
+    } else {
+      body.style.position = '';
+      body.style.top = '';
+      body.style.left = '';
+      body.style.right = '';
+      body.style.width = '';
+      body.style.overflow = '';
+      window.scrollTo(0, savedY);
+    }
   };
 
-  toggle.addEventListener('click', () => setOpen(!panel.classList.contains('is-open'))); // 点按钮切换：状态以面板自己的 class 为准，不另存一份
-  panel.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false))); // 点了菜单里的链接就收起
+  const isOpen = () => panel.classList.contains('is-open');
+
+  const setOpen = (open: boolean, opts: { restoreScroll?: boolean } = {}) => {
+    if (open === isOpen()) return;                            // 状态没变：不重复锁/解锁
+    panel.classList.toggle('is-open', open);                  // 面板显隐交给 CSS
+    panel.setAttribute('aria-hidden', String(!open));
+    toggles.forEach((b) => b.setAttribute('aria-expanded', String(open))); // 读屏要知道现在是展开还是收起
+    root.classList.toggle('menu-open', open);                 // 根节点上的标记：样式钩子
+    if (open) {
+      panel.scrollTop = 0;                                    // 每次打开都从顶部开始
+      lockScroll(true);
+      if (lenis) lenis.stop();                                // 冻住平滑滚动，免得在菜单上滚把背后的页面滚走
+      panel.querySelector<HTMLElement>('.menu__close')?.focus({ preventScroll: true });
+    } else {
+      if (opts.restoreScroll !== false) lockScroll(false);
+      if (lenis) lenis.start();
+      burger?.focus({ preventScroll: true });
+    }
+  };
+
+  toggles.forEach((b) => b.addEventListener('click', () => setOpen(!isOpen()))); // 状态以面板自己的 class 为准
+  panel.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => {
+      // 点页内锚点：先还原滚动位置再关，锚点跳转（initAnchors）才从正确的位置算
+      setOpen(false);
+    })
+  );
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') setOpen(false);                   // Esc 关闭：键盘用户没别的出口
+    if (e.key === 'Escape' && isOpen()) setOpen(false);       // Esc 关闭：键盘用户没别的出口
+  });
+  // 转到宽屏（菜单在 >1080px 下用不到）时自动关掉，避免页面一直被锁住
+  const wide = window.matchMedia('(min-width: 1081px)');
+  wide.addEventListener?.('change', (e) => {
+    if (e.matches) setOpen(false);
   });
 }
 

@@ -111,7 +111,7 @@ export const posts: Post[] = [
       excerpt: '没买贴图，也没用 NASA 的公共域图：直接抓天地图的 img_w 瓦片，重投影成等距圆柱贴图。',
       epigraph: '一张地球，是 256 张照片商量好把接缝藏起来。',
       body: [
-        { h: '那条从轨道落到门牌的转场', p: '首页往下第八屏有个转场：带卫星影像的球体从轨道转到中国，镜头推近，再淡出交给天地图的 2D 卫星地图。球体要一张等距圆柱（equirectangular）贴图。' },
+        { h: '那条从轨道落到门牌的转场', p: '首页往下第九屏有个转场：带卫星影像的球体从轨道转到中国，镜头推近，再淡出交给天地图的 2D 卫星地图。球体要一张等距圆柱（equirectangular）贴图。' },
         { h: '为什么不买一张', p: '现成的路有两条：买，或者用 NASA 的公共域图。买不便宜；NASA 那张和下面的天地图不是同一套影像，云量、色调、海岸线都对不上，一切到地图就露馅。' },
         { h: '抓瓦片，再重投影', p: '于是直接抓天地图。z=4 正好 256 张 img_w 瓦片，拼成 4096×4096 的墨卡托底图，numpy 做一次双线性重投影，把墨卡托的 y 映射成纬度，输出 2048×1024 的 WebP，161 KB。' },
         { h: '两个坑', p: '两个坑。一是 UA：服务端用默认 UA 请求，天地图直接回 403「Key权限类型为:浏览器端」，换成 Chrome UA 就通了——Referer 反而不查。二是经度原点：我们把 x=W/2 定在东经 113.5575°，也就是韶关，球体一开始就朝着中国，省掉半圈空转。' },
@@ -123,7 +123,7 @@ export const posts: Post[] = [
       excerpt: 'No bought texture, no public-domain NASA imagery. We pulled Tianditu img_w tiles and reprojected them into an equirectangular map.',
       epigraph: 'A globe is 256 photographs agreeing to hide the seams.',
       body: [
-        { h: 'The transition from orbit', p: 'Section eight of the home page is a transition from orbit to a door number: a satellite-textured globe turns to China, the camera pushes in, then it cross-fades to the 2D Tianditu satellite map. The globe needs an equirectangular texture.' },
+        { h: 'The transition from orbit', p: 'Section nine of the home page is a transition from orbit to a door number: a satellite-textured globe turns to China, the camera pushes in, then it cross-fades to the 2D Tianditu satellite map. The globe needs an equirectangular texture.' },
         { h: 'Why not buy a texture', p: 'Two obvious routes: buy one, or use public-domain NASA imagery. The first is not cheap. The second is not the same imagery as the map underneath — cloud cover, tone and coastline all disagree, and the cross-fade gives it away.' },
         { h: 'Pull tiles, then reproject', p: 'So we pulled Tianditu tiles directly. At z=4 that is 256 img_w tiles, stitched into a 4096×4096 Mercator image, then one bilinear reprojection in numpy mapping Mercator y to latitude, written out as a 2048×1024 WebP at 161 KB.' },
         { h: 'Two traps', p: 'Two traps. The tile endpoint checks the user agent: a server-side request with a default UA returns 403, this key is browser-side; a Chrome UA goes through, and the referrer turned out not to matter. The other is the longitude origin: we defined x=W/2 as 113.5575°E, Shaoguan, so the globe already faces China and half a rotation disappears.' },
@@ -135,7 +135,7 @@ export const posts: Post[] = [
       excerpt: '冇買貼圖，都冇用 NASA 嘅公共領域圖：直接抓天地圖嘅 img_w 瓦片，重投影成等距圓柱貼圖。',
       epigraph: '一張地球，係 256 張相講好咗將接縫收埋。',
       body: [
-        { h: '由軌道跌落門牌嗰個轉場', p: '首頁向下第八屏有個轉場：帶衛星影像嘅球體由軌道轉向中國，鏡頭推近，再淡出交俾天地圖嘅 2D 衛星地圖。球體要一張等距圓柱（equirectangular）貼圖。' },
+        { h: '由軌道跌落門牌嗰個轉場', p: '首頁向下第九屏有個轉場：帶衛星影像嘅球體由軌道轉向中國，鏡頭推近，再淡出交俾天地圖嘅 2D 衛星地圖。球體要一張等距圓柱（equirectangular）貼圖。' },
         { h: '為咩唔買一張', p: '現成嘅路有兩條：買，或者用 NASA 嘅公共領域圖。買唔平；NASA 嗰張同下面嘅天地圖唔係同一套影像，雲量、色調、海岸線全部對唔上，一轉到地圖就穿崩。' },
         { h: '抓瓦片，再重投影', p: '所以直接抓天地圖。z=4 啱啱好 256 張 img_w 瓦片，砌成 4096×4096 嘅墨卡託底圖，numpy 做一次雙線性重投影，將墨卡託嘅 y 映射成緯度，輸出 2048×1024 嘅 WebP，161 KB。' },
         { h: '兩個坑', p: '兩個坑。一係 UA：伺服器用預設 UA 去請求，天地圖直接回 403「Key權限類型為:瀏覽器端」，換成 Chrome UA 就通——Referer 反而唔查。二係經度原點：我哋將 x=W/2 定喺東經 113.5575°，即係韶關，球體一開始就對住中國，慳返半圈空轉。' },
@@ -147,7 +147,7 @@ export const posts: Post[] = [
       excerpt: 'テクスチャは買わず、公開の NASA 画像も使わず。天地図の img_w タイルを取得して正距円筒図法に再投影しました。',
       epigraph: '地球とは、256 枚の写真が継ぎ目を隠すことに合意した結果だ。',
       body: [
-        { h: '軌道から番地へ落ちる場面', p: 'ホームの 8 画面目に切り替えがあります。衛星画像を貼った球体が軌道から中国へ向き、カメラが寄り、そして天地図の 2D 衛星地図へクロスフェードします。球体には正距円筒図法のテクスチャが必要です。' },
+        { h: '軌道から番地へ落ちる場面', p: 'ホームの 9 画面目に切り替えがあります。衛星画像を貼った球体が軌道から中国へ向き、カメラが寄り、そして天地図の 2D 衛星地図へクロスフェードします。球体には正距円筒図法のテクスチャが必要です。' },
         { h: 'なぜ買わないのか', p: '選択肢は二つ。買うか、パブリックドメインの NASA 画像を使うか。買うのは安くありません。NASA の画像は下の天地図と映像が揃わず、雲量も色調も海岸線も食い違うので、地図に切り替わる瞬間に破綻します。' },
         { h: 'タイルを取得して再投影', p: 'そこで天地図のタイルを直接取得しました。z=4 で 256 枚、4096×4096 のメルカトル図に繋ぎ、numpy で一度だけ双線形再投影してメルカトルの y を緯度に写像し、2048×1024 の WebP、161 KB として出力します。' },
         { h: '二つの落とし穴', p: '一つは UA。サーバー側の既定 UA では天地図が 403 を返します。「Key の種類がブラウザ向け」という意味です。Chrome の UA にすると通り、Referer はむしろ要求されません。もう一つは経度の原点。x=W/2 を東経 113.5575°、つまり韶関と定義したので、最初から中国を向いており、半回転が不要になります。' },

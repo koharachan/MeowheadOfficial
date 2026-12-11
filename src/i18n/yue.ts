@@ -58,14 +58,14 @@ export const yue: Dict = {
       '呢頁所有素材用 MIT 協議開放：複製、修改、合併、發佈、商用、再授權都得。',
       '唯一要求係保留版權聲明同許可聲明（倉庫根目錄嘅 LICENSE 文件）。',
       '素材按「原樣」提供，不附帶任何擔保。',
-      '商標不在授權範圍：可用於你的項目，但不得以貓貓頭或尋美冒充我方。',
+      '商標唔喺授權範圍：可以攞去做你嘅項目，但唔好用貓貓頭或者尋美冒充我哋。',
     ],
   },
 
   blog: {
     label: '日誌 / BLOG',
     title: '所寫之事。',
-    lede: '工程記錄：取捨、踩過的坑、何以如此選擇。',
+    lede: '工程記錄：做過嘅取捨、踩過嘅坑、點解咁揀。',
     readUnit: '分鐘讀完',
     toc: '本頁目錄 / CONTENTS',
     more: '更多日誌',
@@ -141,12 +141,12 @@ export const yue: Dict = {
   splash: { boot: '道門開緊，前面就係。' },
   hero: {
     kicker: '貓貓頭網絡科技（廣東）有限公司',
-    lines: ['視紅日，', '躍明日。'],
+    lines: ['睇見太陽，', '睇見明天。'],
     lede:
-      '帶上一切，躍進明日，返璞歸真',
-    primary: { label: '所為何事', href: '#capability' },
-    secondary: { label: '談談你的項目', href: '#contact' },
-    tagline: '千千種解決方案，誰最大方漂亮',
+      '大道至簡——all in one',
+    primary: { label: '睇下我哋做咩', href: '#capability' },
+    secondary: { label: '傾下你嘅項目', href: '#contact' },
+    tagline: '',
     specs: [
       { k: '成立', v: '2026.11.04' },
       { k: '註冊資本', v: 'CNY 10,000,000' },
@@ -220,7 +220,7 @@ export const yue: Dict = {
     lede: '單點能力人人皆有，難在接縫處不脫節。',
     rings: [
       { code: 'RING 01', title: '製造', body: '做得出。結構、外殼、小批量試產同出廠測試，全部喺我哋手上。' },
-      { code: 'RING 02', title: '軟件', body: '跑得起。終端上的系統與後臺服務由同一批人撰寫，查問題無需跨公司。' },
+      { code: 'RING 02', title: '軟件', body: '跑得起。終端上面嘅系統同後台服務由同一批人寫，查問題唔使跨公司。' },
       { code: 'RING 03', title: '服務', body: '用得落去。上線只係開始，培訓、運維同迭代仍然由我哋負責。' },
     ],
     note: '三環交疊嗰一塊，先係我哋真正嘅產品。',
@@ -232,7 +232,7 @@ export const yue: Dict = {
     title: '佢係呢套系統入面會透氣嘅嗰個',
     body: [
       '尋美（OGATA HIROMI）係貓貓頭嘅吉祥物。佢只會出現喺你真係會睇到嘅地方：載入、提交成功、404，同埋滑到頁尾嗰陣由右邊探出嚟嘅嗰個頭。',
-      '它會隨滑鼠望向你，按一下即換表情。擋路時按右下角的叉。',
+      '佢會跟住滑鼠望住你，㩒一下就換表情。擋住路就㩒右下角個交叉。',
     ],
     cta: { label: '識下尋美', href: '/mascot/' },
     alt: '貓娘吉祥物緒方尋美：黑髮貓耳、奶白毛衣、橙色三角鼻，正在揮手',
@@ -262,17 +262,17 @@ export const yue: Dict = {
       {
         no: 'A',
         title: '一間公司，一條責任線。',
-        body: '硬件、系統與安全由同一方交付。出事即是我們的事，無需在供應商之間轉手。',
+        body: '硬件、系統同安全由同一方交付。出咗事就係我哋嘅事，唔使喺供應商之間推嚟推去。',
       },
       {
         no: 'B',
         title: '先講清不做什麼。',
-        body: '超出經營範圍之事不接，達不到的指標不寫入合約。寧願在初次會議即講明「這塊不可行」。',
+        body: '超出經營範圍嘅嘢唔接，做唔到嘅指標唔寫入合約。寧願第一次開會就講明「呢部分做唔到」。',
       },
       {
         no: 'C',
         title: '每個階段都有嘢跑得。',
-        body: '不靠一份精美 PPT 收取中期款。方案階段交出可運行骨架，構建階段每兩星期交一版可驗收的成果。',
+        body: '唔靠一份精美 PPT 收中期款。方案階段交可以運行嘅骨架，構建階段每兩星期交一版可以驗收嘅成果。',
       },
     ],
   },
@@ -284,9 +284,9 @@ export const yue: Dict = {
     lede: '每個階段做何事、耗多少、何時可停。',
     deliverableLabel: '交付物',
     steps: [
-      { no: '01', title: '對齊', body: '釐清目標、邊界與預算，講明本次不做的事。', deliverable: '範圍說明 + 唔做清單' },
+      { no: '01', title: '對齊', body: '釐清目標、邊界同預算，講明今次唔做嘅嘢。', deliverable: '範圍說明 + 唔做清單' },
       { no: '02', title: '方案', body: '技術選型、裏程碑同驗收標準，寫成一份簽得字嘅文件。', deliverable: '技術方案 + 可運行骨架' },
-      { no: '03', title: '構建', body: '兩星期一個迭代，每次結束都有一版看得見的成果。', deliverable: '可運行版本 + 變更記錄' },
+      { no: '03', title: '構建', body: '兩星期一個迭代，每次完咗都有一版睇得到嘅成果。', deliverable: '可運行版本 + 變更記錄' },
       { no: '04', title: '驗收', body: '效能、安全同無障礙逐項過一次，唔靠感覺。', deliverable: '驗收清單 + 測試報告' },
       { no: '05', title: '交接', body: '源碼、文件同運維手冊全量移交，唔留黑盒。', deliverable: '源碼 + 文件 + 運維手冊' },
     ],
@@ -300,7 +300,7 @@ export const yue: Dict = {
     members: [
       {
         no: '01',
-        role: '法人',
+        role: '法定代表人',
         origin: '太湖人',
         name: '小巖',
         email: '',
@@ -447,8 +447,8 @@ export const yue: Dict = {
   },
   forbidden: {
     label: '403 / FORBIDDEN',
-    titleCn: '呢道門只係對一部分地區開。',
-    titleJp: '老實搵錢，好悶咩？',
+    titleCn: '呢一頁唔對外開放。',
+    titleJp: '呢一頁唔對外開放。',
     titleGlobal: '呢一頁要通行證。',
     bodyCn: '呢個係一個管理後臺路徑，我哋冇將佢放喺公開存取範圍。',
     bodyJp: '呢個係一個管理後臺路徑，冇對外開放。',
@@ -461,7 +461,7 @@ export const yue: Dict = {
   notFound: {
     code: '404',
     title: '呢條路冇頁面。',
-    body: '你要找的東西不在這個地址。尋美舉著一張手繪地圖，指向首頁。',
+    body: '你要嘅嘢唔喺呢個地址。尋美舉住一張手繪地圖，指住首頁。',
     home: { label: '返首頁', href: '/yue/' },
     mascot: { label: '識下尋美', href: '/yue/mascot/' },
     alt: '尋美舉住一張手繪地圖，一臉疑惑',
@@ -531,12 +531,12 @@ export const yue: Dict = {
     },
     usage: {
       label: '出場 / USAGE',
-      title: '它只出現在你真正會看到的地方。',
+      title: '佢只會喺你真係會睇到嘅地方出現。',
       lede: '唔做吉祥物牆。每一次出場都要承擔一個功能，否則就唔出場。',
       items: [
         { code: 'LOADING', title: '首屏載入', body: '喺 3D 模型同字體下載期間，替我哋爭 1.2 秒嘅耐性。' },
         { code: '404', title: '行錯路', body: '找不到頁面時，它舉起一張手繪地圖，指向首頁。' },
-        { code: 'SUCCESS', title: '提交成功', body: '比任何 toast 都更容易被看到的一個手勢。' },
+        { code: 'SUCCESS', title: '提交成功', body: '比任何 toast 都易俾人睇到嘅一個手勢。' },
         { code: 'PEEK', title: '角落探頭', body: '滑到頁尾，佢由右邊探個頭出嚟，提你仲有下一頁。' },
       ],
     },

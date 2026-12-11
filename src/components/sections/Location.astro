@@ -158,7 +158,7 @@ const copy = t.location;                                            // 这一屏
 
   .loc__chips dt {
     color: rgba(255, 249, 241, 0.38);                    /* 标签名最淡：只是个标题 */
-    font-size: 0.5rem;                                   /* 8px，压成印章大小 */
+    font-size: 0.625rem;                                   /* 10px（可读下限），压成印章大小 */
     margin-bottom: 0.3rem;
   }
 
@@ -390,12 +390,12 @@ const copy = t.location;                                            // 这一屏
 
   .globe__hud-label {
     color: var(--orange);                                /* 「实时卫星影像 · 天地图」那一小行 */
-    font-size: 0.5rem;                                   /* 8px */
+    font-size: 0.625rem;                                   /* 10px（可读下限） */
   }
 
   .globe__hud-coords,
   .globe__hud-pct {
-    font-size: 0.5rem;                                   /* 8px：坐标和百分比同一档 */
+    font-size: 0.625rem;                                   /* 10px（可读下限）：坐标和百分比同一档 */
   }
 
   .globe__hud-pct {
@@ -548,7 +548,7 @@ const copy = t.location;                                            // 这一屏
   @media (max-width: 720px) {
     .globe__hint {
       bottom: clamp(4.6rem, 12vw, 6rem);
-      font-size: 0.5rem;                                 /* 8px：窄屏上这句提示要给地图让位 */
+      font-size: 0.625rem;                                 /* 10px（可读下限）：窄屏上这句提示要给地图让位 */
       letter-spacing: 0.08em;                            /* 字距也收一点，一行才放得下 */
     }
   }
@@ -564,7 +564,7 @@ const copy = t.location;                                            // 这一屏
     margin-left: 0.35rem;
     padding-left: 0.9rem;
     border-left: 1px solid rgba(255, 249, 241, 0.22);
-    font-size: 0.5rem;                                   /* 8px：审图号必须显示，但不必抢眼 */
+    font-size: 0.625rem;                                   /* 10px（可读下限）：审图号必须显示，但不必抢眼 */
     letter-spacing: 0.06em;
     color: rgba(255, 249, 241, 0.62);
     text-transform: none;                                /* 「GS（2026）4921号」要保持法定的原样，不能变大写 */

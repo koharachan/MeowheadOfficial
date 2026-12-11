@@ -104,7 +104,7 @@ const linkHref = (link: string) => (link.startsWith('#') ? `${homePrefix}${link}
 </header>
 
 {/* ---------- 全屏手机菜单：默认藏在屏外，脚本给 .is-open 拉下来 ---------- */}
-<div class="menu" id="mobile-menu" data-menu-panel>
+<div class="menu" id="mobile-menu" data-menu-panel role="dialog" aria-modal="true" aria-label={t.nav.menu} aria-hidden="true" data-lenis-prevent>
   <div class="menu__inner">
     {/* 菜单头：一句主张 + 右上角关闭按钮（和汉堡共用 data-menu-toggle） */}
     <div class="menu__head">
@@ -127,6 +127,11 @@ const linkHref = (link: string) => (link.startsWith('#') ? `${homePrefix}${link}
           </li>
         ))
       }
+    </ul>
+    {/* 顶栏在窄屏藏掉的「下载 / 日志」两个入口，菜单里补上 */}
+    <ul class="menu__extra">
+      <li><a class="mono" href={t.path.downloads}>{t.downloads.action}</a></li>
+      <li><a class="mono" href={t.path.blog}>{t.blog.all}</a></li>
     </ul>
     {/* 菜单底：语言切换 + 一颗描边按钮 */}
     <div class="menu__foot">
@@ -218,7 +223,7 @@ const linkHref = (link: string) => (link.startsWith('#') ? `${homePrefix}${link}
   }
 
   .brand__roman {
-    font-size: 0.5rem;
+    font-size: 0.5625rem;
     letter-spacing: 0.2em;   /* 小字靠得开一点才认得出 */
     color: var(--ink-56);
   }
@@ -274,7 +279,7 @@ const linkHref = (link: string) => (link.startsWith('#') ? `${homePrefix}${link}
 
   /* 下载 / 博客两个小字入口 */
   .nav__blog {
-    font-size: 0.5625rem;
+    font-size: 0.6875rem;
     letter-spacing: 0.14em;
     color: var(--ink-56);
     padding-block: 0.35rem;
@@ -309,7 +314,7 @@ const linkHref = (link: string) => (link.startsWith('#') ? `${homePrefix}${link}
     font-family: var(--font-mono);
     font-size: 0.6875rem;
     letter-spacing: 0.06em;
-    color: var(--ink-38);
+    color: var(--ink-56);
     padding: 0.35rem 0.5rem;
     border-radius: 999px;
     line-height: 1;
@@ -362,7 +367,21 @@ const linkHref = (link: string) => (link.startsWith('#') ? `${homePrefix}${link}
     background: var(--cream);
     display: flex;
     flex-direction: column;
-    padding: 1.25rem var(--gutter) 2rem;
+    /* 高度锁死为可视视口：100vh 在 iOS 上会算进地址栏，底部被截；dvh 不支持时回退到 100% */
+    height: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    /* 菜单本身就是滚动容器：链接多、横屏或小屏放不下时可以上下滚，而不是被截掉 */
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;   /* 滚到头不把手势传给背后的页面 */
+    /* 刘海 / 底部横条的安全区 */
+    padding:
+      calc(1.25rem + env(safe-area-inset-top, 0px))
+      calc(var(--gutter) + env(safe-area-inset-right, 0px))
+      calc(2rem + env(safe-area-inset-bottom, 0px))
+      calc(var(--gutter) + env(safe-area-inset-left, 0px));
     transform: translateY(-100%);   /* 藏到屏幕上边之外 */
     visibility: hidden;
     transition:
@@ -376,14 +395,23 @@ const linkHref = (link: string) => (link.startsWith('#') ? `${homePrefix}${link}
     visibility: visible;
   }
 
+  /* min-height 而不是 height：内容放得下时撑满一屏（链接垂直居中），放不下时自然变长、由 .menu 滚动 */
   .menu__inner {
     display: flex;
     flex-direction: column;
-    height: 100%;
-    gap: 2rem;
+    flex: 1 0 auto;
+    min-height: 100%;
+    gap: 1.5rem;
   }
 
   .menu__head {
+    position: sticky;   /* 滚动时关闭按钮始终够得着 */
+    top: calc(-1.25rem - env(safe-area-inset-top, 0px));
+    z-index: 1;
+    margin-top: calc(-1.25rem - env(safe-area-inset-top, 0px));
+    padding-top: calc(1.25rem + env(safe-area-inset-top, 0px));
+    padding-bottom: 0.5rem;
+    background: var(--cream);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -391,6 +419,7 @@ const linkHref = (link: string) => (link.startsWith('#') ? `${homePrefix}${link}
   }
 
   .menu__close {
+    color: var(--ink);
     background: transparent;
     border: 1px solid var(--ink-12);
     border-radius: 999px;
@@ -414,7 +443,7 @@ const linkHref = (link: string) => (link.startsWith('#') ? `${homePrefix}${link}
     align-items: baseline;
     gap: 0.75rem;
     padding: 0.7rem 0;
-    font-size: clamp(1.75rem, 7vw, 2.5rem);   /* 手机上是大字，一行一个 */
+    font-size: clamp(1.5rem, 7vw, 2.5rem);   /* 手机上是大字，一行一个 */
     font-weight: 800;
     letter-spacing: -0.02em;
     border-bottom: 1px solid var(--ink-08);
@@ -425,10 +454,28 @@ const linkHref = (link: string) => (link.startsWith('#') ? `${homePrefix}${link}
     font-weight: 500;
   }
 
+  .menu__extra {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .menu__extra a {
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    color: var(--ink-70);
+    padding-block: 0.5rem;
+  }
+
   .menu__foot {
+    flex-wrap: wrap;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .menu__langs {
+    display: flex;
     gap: 1rem;
   }
 
@@ -437,6 +484,23 @@ const linkHref = (link: string) => (link.startsWith('#') ? `${homePrefix}${link}
     font-size: 0.75rem;
     letter-spacing: 0.14em;
     color: var(--ink-56);
+    padding-block: 0.5rem;   /* 触控目标别太小 */
+  }
+
+  .menu__lang.is-active {
+    color: var(--ink);
+    border-bottom: 1px solid var(--orange);
+  }
+
+  /* 矮屏（手机横屏）：链接改小、间距收紧，尽量一屏放下；放不下也能滚 */
+  @media (max-height: 520px) {
+    .menu__list a {
+      font-size: 1.25rem;
+      padding: 0.45rem 0;
+    }
+    .menu__inner {
+      gap: 1rem;
+    }
   }
 
   /* ---- 断点：1080 收起板块链接换汉堡，640 再缩一档 ---- */

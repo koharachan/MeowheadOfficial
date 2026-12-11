@@ -299,7 +299,7 @@ export const ja: Dict = {
     members: [
       {
         no: '01',
-        role: '法人',
+        role: '法定代表者',
         name: '小岩',
         origin: '太湖人',
         email: '',
@@ -446,9 +446,9 @@ export const ja: Dict = {
   },
   forbidden: {
     label: '403 / FORBIDDEN',
-    titleCn: '地道にアクセスするのって、バカバカしいでしょ',
-    titleJp: '地道に稼ぐのって、バカバカしいでしょ',
-    titleGlobal: 'ここは通行証がないと入れないよ',
+    titleCn: 'このページは公開していません。',
+    titleJp: 'このページは公開していません。',
+    titleGlobal: 'このページを見るには認証が必要です。',
     bodyCn: 'ここは管理画面のパスです。公開の範囲には置いていません。',
     bodyJp: 'ここは管理画面のパスで、一般には公開していません。',
     bodyGlobal: 'ここは管理画面のパスで、資格情報を持つ人だけが開けます。',
